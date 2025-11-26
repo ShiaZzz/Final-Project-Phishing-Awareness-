@@ -1,4 +1,4 @@
-# Final-Project-Phishing-Awareness
+Cybersecurity Project on Phishing Awareness
 
 GOAL: To creating a phishing mail simulator for controlled awareness programs in organizarions
 
