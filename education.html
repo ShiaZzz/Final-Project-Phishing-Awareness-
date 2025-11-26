@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecTrain | Security Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            850: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50 backdrop-blur-md bg-opacity-80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="h-8 w-8 bg-indigo-600 rounded-lg flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                        <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-white">SecTrain <span class="text-indigo-500">Ops</span></span>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="/" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-all">Dashboard</a>
+                    <a href="/education" class="px-4 py-2 rounded-lg text-sm font-medium text-white bg-slate-800 shadow-sm border border-slate-700">Security Guide</a>
+                    <button onclick="document.getElementById('newCampaignModal').classList.remove('hidden')" class="px-4 py-2 rounded-lg text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/20 transition-all transform hover:-translate-y-0.5">
+                        + New Operation
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center mb-16">
+            <h1 class="text-4xl font-extrabold text-white sm:text-5xl sm:tracking-tight lg:text-6xl">
+                Mastering Email Security
+            </h1>
+            <p class="max-w-xl mt-5 mx-auto text-xl text-slate-400">
+                Phishing attacks are the #1 entry point for cyber criminals. Learn how to spot them before they strike.
+            </p>
+        </div>
+
+        <!-- The Anatomy of a Phish -->
+        <div class="mb-16">
+            <h2 class="text-2xl font-bold text-white mb-6 flex items-center">
+                <span class="bg-indigo-600/20 text-indigo-400 p-2 rounded-lg mr-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </span>
+                Anatomy of a Phish
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl hover:border-indigo-500/50 transition-all group">
+                    <div class="h-10 w-10 bg-red-500/10 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">The "Who"</h3>
+                    <p class="text-slate-400 text-sm mb-4">
+                        Attackers spoof sender addresses. If an email claims to be from "Apple Support" but the address is <code>support@applesecurity-update.com</code>, it's fake.
+                    </p>
+                    <ul class="text-sm text-slate-500 list-disc list-inside">
+                        <li>Check the domain carefully.</li>
+                        <li>Look for typos (microsaft.com).</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl hover:border-indigo-500/50 transition-all group">
+                    <div class="h-10 w-10 bg-yellow-500/10 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">The "When" (Urgency)</h3>
+                    <p class="text-slate-400 text-sm mb-4">
+                        Social engineering relies on panic. Phrases like "Immediate Action Required" or "Your account will be deleted" are designed to bypass your critical thinking.
+                    </p>
+                    <ul class="text-sm text-slate-500 list-disc list-inside">
+                        <li>Pause before you click.</li>
+                        <li>Verify requests via another channel.</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl hover:border-indigo-500/50 transition-all group">
+                    <div class="h-10 w-10 bg-blue-500/10 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">The "Where" (Links)</h3>
+                    <p class="text-slate-400 text-sm mb-4">
+                        Hover over every link (without clicking!). If the button says "Login" but the popup box shows <code>http://bit.ly/553xyz</code>, do not click.
+                    </p>
+                    <ul class="text-sm text-slate-500 list-disc list-inside">
+                        <li>Always inspect the URL.</li>
+                        <li>Use bookmarks instead of links.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Common Tactics Grid -->
+        <div class="bg-slate-900 rounded-3xl p-8 border border-slate-800">
+            <h2 class="text-2xl font-bold text-white mb-6">Common Attack Vectors</h2>
+            <div class="space-y-4">
+                <details class="group bg-slate-950 rounded-xl border border-slate-800 overflow-hidden transition-all duration-300 open:border-indigo-500/30">
+                    <summary class="flex items-center justify-between p-4 cursor-pointer">
+                        <h3 class="text-white font-medium">Spear Phishing</h3>
+                        <span class="text-slate-500 group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="px-4 pb-4 text-slate-400 text-sm">
+                        Unlike bulk emails, spear phishing targets specific individuals. Attackers research you on LinkedIn to make the email sound highly believable (e.g., referencing your boss by name).
+                    </div>
+                </details>
+                
+                <details class="group bg-slate-950 rounded-xl border border-slate-800 overflow-hidden transition-all duration-300 open:border-indigo-500/30">
+                    <summary class="flex items-center justify-between p-4 cursor-pointer">
+                        <h3 class="text-white font-medium">Clone Phishing</h3>
+                        <span class="text-slate-500 group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="px-4 pb-4 text-slate-400 text-sm">
+                        Attackers copy a legitimate email you previously received (like a monthly invoice) but replace the attachment or link with a malicious one. It looks identical to the real thing.
+                    </div>
+                </details>
+
+                <details class="group bg-slate-950 rounded-xl border border-slate-800 overflow-hidden transition-all duration-300 open:border-indigo-500/30">
+                    <summary class="flex items-center justify-between p-4 cursor-pointer">
+                        <h3 class="text-white font-medium">CEO Fraud (Whaling)</h3>
+                        <span class="text-slate-500 group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="px-4 pb-4 text-slate-400 text-sm">
+                        An email pretending to be from the CEO asking the Finance department to wire money urgently. These rarely contain links, relying instead on pure social pressure.
+                    </div>
+                </details>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Create Campaign Modal (Reused for consistency) -->
+    <div id="newCampaignModal" class="fixed z-50 inset-0 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity" aria-hidden="true" onclick="document.getElementById('newCampaignModal').classList.add('hidden')"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-slate-900 border border-slate-800 rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+                <form action="/create_campaign" method="POST">
+                    <div class="px-6 pt-6 pb-4">
+                        <h3 class="text-xl leading-6 font-bold text-white mb-6">Launch New Simulation</h3>
+                        <div class="mb-5">
+                            <label class="block text-sm font-medium text-slate-400 mb-1">Campaign Name</label>
+                            <input type="text" name="name" class="w-full bg-slate-950 border border-slate-700 rounded-lg shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent placeholder-slate-600" required>
+                        </div>
+                        <div class="mb-5">
+                            <label class="block text-sm font-medium text-slate-400 mb-1">Email Subject</label>
+                            <input type="text" name="subject" class="w-full bg-slate-950 border border-slate-700 rounded-lg shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent placeholder-slate-600" required>
+                        </div>
+                        <div class="mb-5">
+                            <label class="block text-sm font-medium text-slate-400 mb-1">Email HTML Body</label>
+                            <textarea name="body" rows="4" class="w-full bg-slate-950 border border-slate-700 rounded-lg shadow-sm py-2 px-3 text-white font-mono text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent placeholder-slate-600" required></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-slate-400 mb-1">Target Emails</label>
+                            <textarea name="targets" rows="4" class="w-full bg-slate-950 border border-slate-700 rounded-lg shadow-sm py-2 px-3 text-white font-mono text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent placeholder-slate-600" required></textarea>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950/50 px-6 py-4 sm:flex sm:flex-row-reverse border-t border-slate-800">
+                        <button type="submit" class="w-full inline-flex justify-center rounded-lg border border-transparent shadow-lg shadow-indigo-500/20 px-4 py-2 bg-indigo-600 text-base font-medium text-white hover:bg-indigo-500 sm:ml-3 sm:w-auto sm:text-sm">Launch</button>
+                        <button type="button" onclick="document.getElementById('newCampaignModal').classList.add('hidden')" class="mt-3 w-full inline-flex justify-center rounded-lg border border-slate-700 shadow-sm px-4 py-2 bg-transparent text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

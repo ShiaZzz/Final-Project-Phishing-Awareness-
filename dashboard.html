@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecTrain | Command Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            850: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50 backdrop-blur-md bg-opacity-80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="h-8 w-8 bg-indigo-600 rounded-lg flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                        <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-white">SecTrain <span class="text-indigo-500">Ops</span></span>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="/" class="px-4 py-2 rounded-lg text-sm font-medium text-white bg-slate-800 shadow-sm border border-slate-700">Dashboard</a>
+                    <!-- THIS IS THE LINK YOU WERE MISSING -->
+                    <a href="/education" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-all">Security Guide</a>
+                    <button onclick="document.getElementById('newCampaignModal').classList.remove('hidden')" class="px-4 py-2 rounded-lg text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/20 transition-all transform hover:-translate-y-0.5">
+                        + New Operation
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+        
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="mb-6 p-4 rounded-xl border {{ 'bg-green-500/10 border-green-500/20 text-green-400' if category == 'success' else 'bg-blue-500/10 border-blue-500/20 text-blue-400' if category == 'info' else 'bg-red-500/10 border-red-500/20 text-red-400' }} flex items-center shadow-sm">
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <!-- HEADER & REFRESH -->
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-white">
+                {% if view_campaign %}Operation Details{% else %}Mission Control{% endif %}
+            </h2>
+            <a href="{{ request.path }}" class="flex items-center px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-sm font-medium transition-colors border border-slate-700">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                Refresh Data
+            </a>
+        </div>
+
+        {% if view_campaign %}
+        <!-- Single Campaign View -->
+        <div class="mb-8 animate-fade-in-up">
+            <div class="flex justify-between items-center mb-6 bg-slate-900 p-4 rounded-xl border border-slate-800">
+                <a href="/" class="group flex items-center text-slate-400 hover:text-indigo-400 transition-colors">
+                    <svg class="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    Back to Operations
+                </a>
+                
+                <!-- DELETE BUTTON -->
+                <form action="/delete_campaign/{{ view_campaign.id }}" method="POST" onsubmit="return confirm('Are you sure? This will delete all tracking data for this campaign.');">
+                    <button type="submit" class="flex items-center text-red-400 hover:text-red-300 hover:bg-red-500/10 px-3 py-2 rounded-lg transition-colors">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        Delete Campaign
+                    </button>
+                </form>
+            </div>
+
+            <div class="flex items-baseline justify-between mb-2">
+                <h1 class="text-3xl font-extrabold text-white tracking-tight">{{ view_campaign.name }}</h1>
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-green-500/20 text-green-400 border border-green-500/20">Active</span>
+            </div>
+            <p class="text-sm text-slate-400 mb-6">Launched: {{ view_campaign.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+            
+            <div class="bg-slate-900 border border-slate-800 shadow-xl rounded-2xl overflow-hidden">
+                <table class="min-w-full divide-y divide-slate-800">
+                    <thead class="bg-slate-800/50">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-xs font-bold text-slate-400 uppercase tracking-wider">Target</th>
+                            <th class="px-6 py-4 text-left text-xs font-bold text-slate-400 uppercase tracking-wider">Status</th>
+                            <th class="px-6 py-4 text-center text-xs font-bold text-slate-400 uppercase tracking-wider">Opened</th>
+                            <th class="px-6 py-4 text-center text-xs font-bold text-slate-400 uppercase tracking-wider">Clicked</th>
+                            <th class="px-6 py-4 text-center text-xs font-bold text-slate-400 uppercase tracking-wider">Data Entry</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800 bg-slate-900/50">
+                        {% for target in view_campaign.targets %}
+                        <tr class="hover:bg-slate-800/50 transition-colors">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-200">{{ target.email }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                <span class="px-2.5 py-0.5 inline-flex text-xs font-medium rounded-full {{ 'bg-green-500/20 text-green-400' if target.sent else 'bg-yellow-500/20 text-yellow-400' }}">
+                                    {{ 'Delivered' if target.sent else 'Queued' }}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-center">
+                                {% if target.opened %}
+                                    <span class="text-green-400 font-bold">✓</span>
+                                {% else %}
+                                    <span class="text-slate-600">-</span>
+                                {% endif %}
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-center">
+                                {% if target.clicked %}
+                                    <span class="text-yellow-400 font-bold">⚠ CLICKED</span>
+                                {% else %}
+                                    <span class="text-slate-600">-</span>
+                                {% endif %}
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-center">
+                                {% if target.submitted %}
+                                    <span class="px-2 py-1 bg-red-500/20 border border-red-500/20 text-red-400 rounded text-xs font-bold animate-pulse">COMPROMISED</span>
+                                {% else %}
+                                    <span class="text-slate-600">-</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% else %}
+        
+        <!-- Global Stats Cards -->
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-4 mb-8">
+            <!-- Card 1 -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-lg relative overflow-hidden group hover:border-slate-700 transition-colors">
+                <dt class="text-sm font-medium text-slate-400 truncate">Total Targets</dt>
+                <dd class="mt-2 text-3xl font-bold text-white">{{ stats.total_targets }}</dd>
+                <div class="absolute right-0 top-0 h-full w-1 bg-gradient-to-b from-indigo-500 to-purple-500 opacity-50"></div>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-lg group hover:border-slate-700 transition-colors">
+                <dt class="text-sm font-medium text-slate-400 truncate">Emails Sent</dt>
+                <dd class="mt-2 text-3xl font-bold text-indigo-400">{{ stats.total_sent }}</dd>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-lg group hover:border-slate-700 transition-colors">
+                <dt class="text-sm font-medium text-slate-400 truncate">Click Rate</dt>
+                <dd class="mt-2 text-3xl font-bold text-yellow-400">
+                    {{ ((stats.total_clicks / stats.total_targets * 100) | round(1)) if stats.total_targets > 0 else 0 }}%
+                </dd>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-lg group hover:border-slate-700 transition-colors">
+                <dt class="text-sm font-medium text-slate-400 truncate">Compromise Rate</dt>
+                <dd class="mt-2 text-3xl font-bold text-red-500">
+                    {{ ((stats.total_compromised / stats.total_targets * 100) | round(1)) if stats.total_targets > 0 else 0 }}%
+                </dd>
+            </div>
+        </div>
+
+        <!-- Recent Campaigns List -->
+        <div class="bg-slate-900 border border-slate-800 shadow-xl rounded-2xl overflow-hidden">
+            <div class="px-6 py-5 border-b border-slate-800">
+                <h3 class="text-lg leading-6 font-semibold text-white">Recent Operations</h3>
+            </div>
+            <ul role="list" class="divide-y divide-slate-800">
+                {% for campaign in campaigns %}
+                <li>
+                    <a href="{{ url_for('view_campaign', campaign_id=campaign.id) }}" class="block hover:bg-slate-800/50 transition-colors">
+                        <div class="px-6 py-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="h-2 w-2 rounded-full {{ 'bg-green-400 shadow-[0_0_8px_rgba(74,222,128,0.5)]' if campaign.status == 'Active' else 'bg-gray-500' }} mr-3"></div>
+                                    <p class="text-sm font-bold text-indigo-400 truncate">{{ campaign.name }}</p>
+                                </div>
+                                <div class="flex-shrink-0 flex items-center gap-2">
+                                    <p class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                                        {{ campaign.status }}
+                                    </p>
+                                    <svg class="h-4 w-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                </div>
+                            </div>
+                            <div class="mt-2 sm:flex sm:justify-between">
+                                <div class="sm:flex">
+                                    <p class="flex items-center text-sm text-slate-500">
+                                        <svg class="flex-shrink-0 mr-1.5 h-4 w-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                                        {{ campaign.targets|length }} Targets
+                                    </p>
+                                </div>
+                                <div class="mt-2 flex items-center text-sm text-slate-500 sm:mt-0">
+                                    <p>{{ campaign.created_at.strftime('%Y-%m-%d') }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <!-- Create Campaign Modal (Dark Theme) -->
+    <div id="newCampaignModal" class="fixed z-50 inset-0 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity" aria-hidden="true" onclick="document.getElementById('newCampaignModal').classList.add('hidden')"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-slate-900 border border-slate-800 rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+                <form action="/create_campaign" method="POST">
+                    <div class="px-6 pt-6 pb-4">
+                        <h3 class="text-xl leading-6 font-bold text-white mb-6" id="modal-title">Launch New Simulation</h3>
+                        
+                        <div class="mb-5">
+                            <label class="block text-sm font-medium text-slate-400 mb-1">Campaign Name</label>
+                            <input type="text" name="name" class="w-full bg-slate-950 border border-slate-700 rounded-lg shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent placeholder-slate-600" placeholder="e.g. Q4 Phishing Drill" required>
+                        </div>
+                        
+                        <div class="mb-5">
+                            <label class="block text-sm font-medium text-slate-400 mb-1">Email Subject</label>
+                            <input type="text" name="subject" class="w-full bg-slate-950 border border-slate-700 rounded-lg shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent placeholder-slate-600" placeholder="Urgent: Account Update" required>
+                        </div>
+
+                        <div class="mb-5">
+                            <label class="block text-sm font-medium text-slate-400 mb-1">Email HTML Body</label>
+                            <p class="text-xs text-slate-500 mb-2">Required: Use <code>{link}</code> to insert the phishing URL.</p>
+                            <textarea name="body" rows="4" class="w-full bg-slate-950 border border-slate-700 rounded-lg shadow-sm py-2 px-3 text-white font-mono text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent placeholder-slate-600" required>
+<p>Dear User,</p>
+<p>Your password expires in 24 hours.</p>
+<p><a href="{link}">Reset Password Now</a></p>
+<p>IT Support</p>
+                            </textarea>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-slate-400 mb-1">Target Emails (One per line)</label>
+                            <textarea name="targets" rows="4" class="w-full bg-slate-950 border border-slate-700 rounded-lg shadow-sm py-2 px-3 text-white font-mono text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent placeholder-slate-600" placeholder="victim@example.com" required></textarea>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950/50 px-6 py-4 sm:flex sm:flex-row-reverse border-t border-slate-800">
+                        <button type="submit" class="w-full inline-flex justify-center rounded-lg border border-transparent shadow-lg shadow-indigo-500/20 px-4 py-2 bg-indigo-600 text-base font-medium text-white hover:bg-indigo-500 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm transition-all">Launch</button>
+                        <button type="button" onclick="document.getElementById('newCampaignModal').classList.add('hidden')" class="mt-3 w-full inline-flex justify-center rounded-lg border border-slate-700 shadow-sm px-4 py-2 bg-transparent text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm transition-all">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
